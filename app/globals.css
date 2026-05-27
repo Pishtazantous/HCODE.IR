@@ -1,26 +1,113 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
+/* Map Geist (from geist package) to the font variables expected by the rest of the app.
+   This allows zero-change migration away from next/font/google while keeping all
+   existing font-poppins / font-inter / font-mono utility classes working. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --font-poppins: var(--font-geist-sans);
+  --font-inter: var(--font-geist-sans);
+  --font-jetbrains-mono: var(--font-geist-mono);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    @apply scroll-smooth;
+  }
+  body {
+    @apply bg-white text-gray-900 dark:bg-gray-900 dark:text-gray-100 transition-colors duration-300;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-poppins;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .section-container {
+    @apply max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24;
+  }
+  .skill-bar {
+    @apply h-2.5 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden;
+  }
+  .skill-progress {
+    @apply h-full bg-blue-600 dark:bg-blue-500 rounded-full;
+  }
+}
+
+/* ============================================
+   TERMINAL / DEVELOPER AESTHETIC
+   Professional programmer portfolio styling
+   ============================================ */
+
+.terminal-window {
+  @apply bg-[#0d1117] border border-gray-800 rounded-xl overflow-hidden shadow-2xl;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+.terminal-header {
+  @apply flex items-center gap-2 bg-[#161b22] px-4 py-2.5 border-b border-gray-800;
+}
+
+.terminal-dot {
+  @apply w-3 h-3 rounded-full;
+}
+
+.terminal-body {
+  @apply bg-[#0d1117] text-[#c9d1d9] p-4 font-mono text-sm leading-relaxed overflow-x-auto;
+  /* Subtle scanline / CRT feel */
+  background-image: 
+    linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px);
+  background-size: 100% 3px;
+}
+
+.terminal-prompt {
+  @apply text-[#58a6ff] font-semibold;
+}
+
+.terminal-output {
+  @apply text-[#c9d1d9] whitespace-pre-wrap;
+}
+
+.terminal-success {
+  @apply text-[#3fb950];
+}
+
+.terminal-command {
+  @apply text-[#d29922];
+}
+
+.terminal-cursor {
+  @apply inline-block w-2 h-4 bg-[#c9d1d9] animate-pulse ml-0.5;
+}
+
+/* Skills shown as terminal progress */
+.terminal-skill {
+  @apply flex items-center gap-3 py-1;
+}
+
+.terminal-skill-name {
+  @apply w-48 text-[#8b949e] truncate;
+}
+
+.terminal-skill-bar {
+  @apply flex-1 h-1.5 bg-[#21262d] rounded overflow-hidden;
+}
+
+.terminal-skill-fill {
+  @apply h-full bg-[#3fb950] transition-all duration-700;
+}
+
+/* Project list in terminal style */
+.terminal-project {
+  @apply border-l-2 border-[#58a6ff] pl-3 mb-3;
+}
+
+.terminal-project-header {
+  @apply text-[#58a6ff] font-semibold;
+}
+
+/* Make sure form inputs also feel code-like in dark */
+.dark input, .dark textarea {
+  font-family: var(--font-geist-mono), monospace;
 }
