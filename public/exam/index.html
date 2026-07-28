@@ -1,0 +1,615 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="آزمون تعیین سطح برنامه‌نویسی و تفکر الگوریتمی">
+  <title>آزمون تعیین سطح برنامه‌نویسی | صفحه آزمون</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@300;400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="glyphs"><span>def</span><span>&gt;&gt;&gt;</span><span>{ }</span><span>if:</span><span>#</span></div>
+
+<!-- ============ صفحه شروع ============ -->
+<section id="startScreen">
+  <div class="exam-strip">
+    <span>سامانه تعیین سطح برنامه‌نویسی</span>
+    <span>کد آزمون: <b>CS-PLC-02</b></span>
+    <span>مدت: <b>۹۰ دقیقه</b> · ۴۲ سوال · ۵ بخش</span>
+  </div>
+  <div class="wrap">
+    <div class="term">~/placement $ run exam --lang=python|javascript --duration=90 <span class="cursor"></span></div>
+    <h1 class="big">آزمون تعیین سطح <em>برنامه‌نویسی</em><br>و تفکر الگوریتمی</h1>
+    <p class="lead">ابتدا زبان پاسخ‌دهی خود (پایتون یا جاوااسکریپت) را انتخاب کنید؛ سوالات بخش مفهومی و کدنویسی بر اساس همان زبان نمایش داده می‌شوند. پاسخ‌ها به‌صورت خودکار ذخیره می‌شوند و در پایان، پرونده JSON خروجی دریافت می‌کنید.</p>
+
+    <div class="start-grid">
+      <div class="card">
+        <h2 class="sec"><span>۰۱</span> قوانین آزمون</h2>
+        <ul class="rules">
+          <li>زمان آزمون ۹۰ دقیقه است و از لحظه شروع شمارش می‌شود.</li>
+          <li>آزمون ۵ بخش دارد: خودارزیابی، مفهومی، کدنویسی، تکلیف ترکیبی و پرسش کوتاه.</li>
+          <li>جابجایی بین سوالات و بخش‌ها آزاد است.</li>
+          <li>سوالات بخش‌های مفهومی و کدنویسی بر اساس زبان انتخابی شما نمایش داده می‌شوند.</li>
+          <li>پاسخ‌ها به‌طور خودکار ذخیره می‌شوند؛ با خیال راحت ادامه دهید.</li>
+          <li>خروج از صفحه آزمون ثبت می‌شود؛ لطفاً تا پایان آزمون نروید.</li>
+          <li>در بخش کدنویسی، منطق درست مهم‌تر از سینتکس دقیق است.</li>
+          <li>در پایان آزمون، پرونده JSON به‌صورت خودکار دانلود می‌شود.</li>
+          <li>با پایان زمان، آزمون به‌صورت خودکار بسته می‌شود.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2 class="sec"><span>۰۲</span> شروع آزمون</h2>
+        <p class="sub" style="margin-bottom:10px">۱) زبان پاسخ‌دهی خود را انتخاب کنید:</p>
+        <div class="langpick" id="langPick">
+          <button type="button" class="langbtn on" data-lang="python"><b>🐍 پایتون</b><span>Python — پیشنهاد برای شروع</span></button>
+          <button type="button" class="langbtn" data-lang="javascript"><b>⚡ جاوااسکریپت</b><span>JavaScript — مناسب وب</span></button>
+        </div>
+        <p class="sub" style="margin-bottom:14px">۲) نام و نام خانوادگی خود را وارد کنید:</p>
+        <div class="field"><input id="cname" type="text" placeholder="مثلاً: سارا محمدی" autocomplete="name" aria-label="نام و نام خانوادگی"></div>
+        <div class="resume" id="resumeBox" hidden>
+          <p id="resumeTxt"></p>
+          <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+            <button class="btn sm" id="resumeBtn">ادامه آزمون قبلی</button>
+            <button class="btn ghost sm" id="freshBtn">شروع از نو</button>
+          </div>
+        </div>
+        <button class="btn" id="startBtn" style="margin-top:18px;width:100%;justify-content:center">شروع آزمون ←</button>
+        <div class="hint" style="margin-top:14px">با شروع، زمان‌سنج ۹۰ دقیقه‌ای فعال می‌شود و قابل توقف نیست.</div>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b>۹۰</b> دقیقه</div>
+      <div class="stat"><b>۴۲</b> سوال</div>
+      <div class="stat"><b>۵</b> بخش</div>
+      <div class="stat"><b>۱۰۰</b> نمره</div>
+      <div class="stat"><b>JSON</b> خروجی</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ صفحه آزمون ============ -->
+<section id="examScreen" hidden>
+  <div class="topbar">
+    <div class="timer" id="timer" aria-live="polite">۹۰:۰۰</div>
+    <span class="langbadge" id="langBadge"></span>
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <span id="pcount" class="sub" style="white-space:nowrap"></span>
+    <button class="btn sm" id="finishBtn">پایان آزمون</button>
+  </div>
+  <div class="progress"><i id="pbar"></i></div>
+  <div class="exam-layout">
+    <aside class="palette" id="palette" role="tablist" aria-label="شماره سوالات"></aside>
+    <main id="qarea" role="tabpanel"></main>
+  </div>
+  <div class="bnav">
+    <button class="btn ghost" id="nextBtn">بعدی</button>
+    <button class="btn ghost" id="prevBtn">قبلی</button>
+  </div>
+</section>
+
+<!-- ============ صفحه پایان ============ -->
+<section id="doneScreen" hidden>
+  <div class="done-wrap">
+    <svg class="check" viewBox="0 0 100 100" role="img" aria-label="علامت تایید"><circle cx="50" cy="50" r="41"/><path d="M32 52 l12 12 l24 -26"/></svg>
+    <h1 class="big" style="font-size:2.6rem;margin:18px 0 8px">آزمون پایان یافت</h1>
+    <p class="sub">پرونده پاسخ‌های <b id="doneName" style="color:var(--amber)"></b> آماده شد.</p>
+
+    <!-- بخش نمایش نتایج -->
+    <div class="card" style="margin:26px 0;text-align:right" id="resultsSummary">
+      <h2 class="sec"><span>نتایج آزمون</span></h2>
+      <div class="sub" style="margin-bottom:8px">زبان آزمون: <b id="doneLang" style="color:var(--mint)"></b></div>
+      <div class="sub" style="margin-bottom:8px">مدت زمان: <b id="doneDuration">—</b></div>
+      <div class="sub" style="margin-bottom:8px">تاریخ پایان: <b id="doneDate">—</b></div>
+      <div id="doneScores" style="margin-top:14px"></div>
+      <div class="hint">برای مشاهده بررسی کامل و نمره‌ی بخش‌های کدنویسی و پرسش کوتاه، به صفحه بررسی نتیجه مراجعه کنید.</div>
+    </div>
+
+    <div class="card" style="margin:26px 0;text-align:right">
+      <div class="sub" style="margin-bottom:8px">نام فایل خروجی:</div>
+      <div style="font-family:var(--mono);direction:ltr;text-align:left;color:var(--sky);font-size:14px;word-break:break-all" id="doneFile"></div>
+      <div class="hint">این فایل را برای استاد ارسال کنید. هیچ پاسخی به سرور فرستاده نشده است.</div>
+    </div>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <button class="btn mint" id="dlBtn">دانلود دوباره فایل</button>
+      <a class="btn ghost" href="results.html" id="reviewBtn">رفتن به بررسی نتیجه</a>
+    </div>
+  </div>
+</section>
+
+<!-- مودال پایان -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="card">
+    <h2 class="sec" id="modalTitle">پایان آزمون</h2>
+    <p id="finMsg" class="sub" style="margin:10px 0 22px;line-height:2"></p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn" id="okFin">پایان و دانلود فایل</button>
+      <button class="btn ghost" id="cancelFin">ادامه آزمون</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" role="alert" aria-live="assertive"></div>
+
+<script src="exam-data.js"></script>
+<script>
+/* ===== آزمون تعیین سطح — نسخه ۲.۰ ===== */
+const LS_KEY = "pyPlacementState_v2";
+const SECTIONS = [
+  { key:"stage1", title:"خودارزیابی",   icon:"۱" },
+  { key:"stage2", title:"مفهومی",       icon:"۲" },
+  { key:"stage3", title:"کدنویسی",      icon:"۳" },
+  { key:"stage4", title:"تکلیف ترکیبی", icon:"۴" },
+  { key:"stage5", title:"پرسش کوتاه",   icon:"۵" }
+];
+
+let state = null;
+let deadline = null;
+let timerId = null;
+let lastDownloadURL = null;
+let lastFilename = null;
+let chosenLang = "python";
+let saveTimeout = null;
+
+const $ = s => document.querySelector(s);
+const toFa = n => String(n).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]);
+const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const curStage2 = () => STAGE2[state ? state.lang : "python"];
+const curStage3 = () => STAGE3[state ? state.lang : "python"];
+const countQuestionsInSection = si => [STAGE1.length, curStage2().length, curStage3().length, 1, STAGE5.length][si];
+const createInitialState = (name, lang) => ({
+  name, lang,
+  startedAt: Date.now(),
+  tabSwitches: 0,
+  sec: 0,
+  idx: 0,
+  answers: {
+    stage1: {},
+    stage2: {},
+    stage3: {},
+    stage4: "",
+    stage5: {}
+  }
+});
+
+/* توست با قابلیت دسترسی */
+let toastTimer;
+function showToast(msg, warn = false) {
+  const t = $("#toast");
+  t.textContent = msg;
+  t.classList.toggle("warnb", warn);
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("show"), 3400);
+}
+
+/* ذخیره‌سازی با debounce */
+function saveState() {
+  if (!state) return;
+  clearTimeout(saveTimeout);
+  saveTimeout = setTimeout(() => {
+    localStorage.setItem(LS_KEY, JSON.stringify(state));
+  }, 800);
+}
+
+/* انتخاب زبان */
+document.querySelectorAll("#langPick .langbtn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#langPick .langbtn").forEach(b => b.classList.toggle("on", b === btn));
+    chosenLang = btn.dataset.lang;
+  });
+});
+
+/* از سرگیری آزمون */
+try {
+  const saved = JSON.parse(localStorage.getItem(LS_KEY));
+  if (saved && saved.startedAt) {
+    const box = $("#resumeBox");
+    box.hidden = false;
+    $("#resumeTxt").textContent = `آزمون ناتمامی برای «${saved.name}» (${LANGS[saved.lang || "python"].en}) وجود دارد. ادامه می‌دهید یا از نو شروع می‌کنید؟`;
+    $("#cname").value = saved.name || "";
+    $("#resumeBtn").onclick = () => { box.hidden = true; startExam(saved); };
+    $("#freshBtn").onclick  = () => {
+      localStorage.removeItem(LS_KEY);
+      box.hidden = true;
+      showToast("آزمون قبلی حذف شد.");
+    };
+  }
+} catch(e) {}
+
+$("#startBtn").addEventListener("click", () => startExam(null));
+$("#cname").addEventListener("keydown", e => {
+  if (e.key === "Enter") startExam(null);
+});
+
+function startExam(resumedState) {
+  const nameInput = $("#cname");
+  const name = nameInput.value.trim();
+
+  if (resumedState) {
+    state = resumedState;
+    if (!state.lang) state.lang = "python";
+    if (name) state.name = name;
+  } else {
+    if (!name) {
+      showToast("لطفاً ابتدا نام خود را وارد کنید.", true);
+      nameInput.focus();
+      return;
+    }
+    state = createInitialState(name, chosenLang);
+  }
+
+  const now = Date.now();
+  const elapsed = now - state.startedAt;
+  const durationMs = EXAM_META.durationMin * 60 * 1000;
+
+  if (elapsed >= durationMs) {
+    localStorage.removeItem(LS_KEY);
+    showToast("زمان آزمون قبلی تمام شده است؛ آزمون جدید شروع کنید.", true);
+    return;
+  }
+
+  deadline = state.startedAt + durationMs;
+
+  $("#startScreen").hidden = true;
+  $("#examScreen").hidden = false;
+  $("#langBadge").textContent = LANGS[state.lang].icon + " " + LANGS[state.lang].en;
+
+  buildSectionTabs();
+  renderQuestion();
+  updateTimer();
+  timerId = setInterval(updateTimer, 1000);
+
+  saveState();
+  document.addEventListener("visibilitychange", handleVisibilityChange);
+  window.addEventListener("beforeunload", beforeUnloadHandler);
+  window.scrollTo(0, 0);
+}
+
+function handleVisibilityChange() {
+  if (!state) return;
+  if (document.hidden) {
+    state.tabSwitches++;
+    saveState();
+  } else {
+    showToast("⚠ خروج از صفحه در پرونده آزمون ثبت شد.", true);
+  }
+}
+
+function beforeUnloadHandler(e) {
+  if (state && !$("#examScreen").hidden) {
+    e.preventDefault();
+    e.returnValue = "";
+  }
+}
+
+function updateTimer() {
+  const remaining = Math.max(0, deadline - Date.now());
+  const mins = Math.floor(remaining / 60000);
+  const secs = Math.floor((remaining % 60000) / 1000);
+  const timerEl = $("#timer");
+  timerEl.textContent = toFa(String(mins).padStart(2, "0") + ":" + String(secs).padStart(2, "0"));
+  timerEl.classList.toggle("warn", remaining < 300000);
+  if (remaining <= 0) finishExam(true);
+}
+
+function buildSectionTabs() {
+  const tabsContainer = $("#tabs");
+  tabsContainer.innerHTML = SECTIONS.map((s, si) =>
+    `<button class="tab" data-s="${si}" role="tab" aria-selected="${si === state.sec}">${s.icon}. ${s.title}</button>`
+  ).join("");
+  tabsContainer.querySelectorAll(".tab").forEach(tab => {
+    tab.addEventListener("click", () => {
+      state.sec = +tab.dataset.s;
+      state.idx = 0;
+      renderQuestion();
+      saveState();
+    });
+  });
+}
+
+function isQuestionAnswered(secKey, idx) {
+  const a = state.answers;
+  if (secKey === "stage1") {
+    const v = a.stage1[STAGE1[idx].id];
+    return Array.isArray(v) ? v.length > 0 : !!v;
+  }
+  if (secKey === "stage2") return a.stage2[idx] != null;
+  if (secKey === "stage3") return (a.stage3[curStage3()[idx].id] || "").trim().length > 0;
+  if (secKey === "stage4") return a.stage4.trim().length > 0;
+  if (secKey === "stage5") return (a.stage5[STAGE5[idx].id] || "").trim().length > 0;
+}
+
+function totalAnsweredCount() {
+  let count = 0;
+  SECTIONS.forEach((sec, si) => {
+    const len = countQuestionsInSection(si);
+    for (let i = 0; i < len; i++) {
+      if (isQuestionAnswered(sec.key, i)) count++;
+    }
+  });
+  return count;
+}
+
+function renderQuestion() {
+  const tabs = $("#tabs").querySelectorAll(".tab");
+  tabs.forEach((t, i) => t.classList.toggle("on", i === state.sec));
+  tabs.forEach((t, i) => t.setAttribute("aria-selected", i === state.sec));
+
+  const count = countQuestionsInSection(state.sec);
+  const palette = $("#palette");
+  palette.innerHTML = Array.from({ length: count }, (_, i) =>
+    `<div class="pchip ${isQuestionAnswered(SECTIONS[state.sec].key, i) ? "done" : ""} ${i === state.idx ? "cur" : ""}" 
+          data-i="${i}" role="tab" aria-selected="${i === state.idx}">${toFa(i + 1)}</div>`
+  ).join("");
+
+  palette.querySelectorAll(".pchip").forEach(chip => {
+    chip.addEventListener("click", () => {
+      state.idx = +chip.dataset.i;
+      renderQuestion();
+      saveState();
+    });
+  });
+
+  $("#qarea").innerHTML = generateQuestionHTML();
+  bindQuestionEvents();
+  updateMetadata();
+
+  const isLast = state.sec === 4 && state.idx === count - 1;
+  $("#nextBtn").textContent = isLast ? "پایان آزمون ✓" : "بعدی";
+  $("#prevBtn").style.visibility = (state.sec === 0 && state.idx === 0) ? "hidden" : "visible";
+}
+
+function updateMetadata() {
+  const palette = $("#palette");
+  palette.querySelectorAll(".pchip").forEach((chip, idx) => {
+    chip.classList.toggle("done", isQuestionAnswered(SECTIONS[state.sec].key, idx));
+  });
+
+  const answered = totalAnsweredCount();
+  const progressPercent = (answered / TOTAL_QUESTIONS) * 100;
+  $("#pbar").style.width = progressPercent + "%";
+  $("#pcount").textContent = toFa(answered) + " از " + toFa(TOTAL_QUESTIONS) + " پاسخ";
+}
+
+function generateQuestionHTML() {
+  const si = state.sec;
+  const i = state.idx;
+  const L = LANGS[state.lang];
+  const badge = `<div class="qmeta"><span class="qbadge">${SECTIONS[si].title}</span><span class="qbadge">سوال ${toFa(i + 1)} از ${toFa(countQuestionsInSection(si))}</span></div>`;
+
+  if (si === 0) {
+    const q = STAGE1[i];
+    const cur = state.answers.stage1[q.id];
+    const optionsHTML = q.options.map(o => {
+      const checked = q.type === "multi"
+        ? (Array.isArray(cur) && cur.includes(o))
+        : (cur === o);
+      const inp = q.type === "multi"
+        ? `<input type="checkbox" data-o="${esc(o)}" ${checked ? "checked" : ""}>`
+        : `<input type="radio" name="${q.id}" data-o="${esc(o)}" ${checked ? "checked" : ""}>`;
+      return `<label class="opt ${checked ? "checked" : ""}">${inp}<span class="bubble"></span><span class="otext">${esc(o)}</span></label>`;
+    }).join("");
+    return `<div class="qcard">${badge}<div class="qtext">${esc(q.q)}</div><div class="opts">${optionsHTML}</div>${q.type === "multi" ? '<div class="hint">چند انتخاب مجاز است.</div>' : ""}</div>`;
+  }
+
+  if (si === 1) {
+    const q = curStage2()[i];
+    const cur = state.answers.stage2[i];
+    const codeBlock = q.code ? `<pre class="code" data-tag="${L.tag}">${esc(q.code)}</pre>` : "";
+    const optionsHTML = q.options.map((o, oi) =>
+      `<label class="opt ${q.mono ? "mono" : ""} ${cur === oi ? "checked" : ""}">
+        <input type="radio" name="s2q${i}" data-i="${oi}" ${cur === oi ? "checked" : ""}>
+        <span class="bubble"></span><span class="letter">${LETTERS[oi]}</span><span class="otext">${esc(o)}</span>
+      </label>`
+    ).join("");
+    return `<div class="qcard">${badge}<div class="qtext">${esc(q.q)}</div>${codeBlock}<div class="opts">${optionsHTML}</div></div>`;
+  }
+
+  if (si === 2) {
+    const q = curStage3()[i];
+    const cur = state.answers.stage3[q.id] || "";
+    const codeBlock = q.code ? `<pre class="code" data-tag="${L.tag}">${esc(q.code)}</pre>` : "";
+    return `<div class="qcard">${badge}<div class="qtext">${esc(q.q)}</div>${codeBlock}
+      <textarea class="codearea" placeholder="${esc(L.placeholder)}" aria-label="پاسخ کدنویسی">${esc(cur)}</textarea>
+      <div class="hint">منطق درست مهم‌تر از سینتکس دقیق است. · بارم: ${toFa(q.points)} نمره</div></div>`;
+  }
+
+  if (si === 3) {
+    const cur = state.answers.stage4 || "";
+    const ph = `${L.comment} مراحل الگوریتم، شبه‌کد یا کد ${L.en} + سه تست...`;
+    return `<div class="qcard">${badge}<div class="qtext" style="white-space:pre-line">${esc(STAGE4.q)}</div>
+      <textarea class="codearea" style="min-height:260px" placeholder="${esc(ph)}" aria-label="پاسخ تکلیف ترکیبی">${esc(cur)}</textarea>
+      <div class="hint">بارم: ${toFa(STAGE4.points)} نمره</div></div>`;
+  }
+
+  const q = STAGE5[i];
+  const cur = state.answers.stage5[q.id] || "";
+  return `<div class="qcard">${badge}<div class="qtext">${esc(q.q)}</div>
+    <textarea class="codearea faarea" placeholder="پاسخ کوتاه خود را بنویسید..." aria-label="پاسخ کوتاه">${esc(cur)}</textarea></div>`;
+}
+
+function bindQuestionEvents() {
+  const si = state.sec;
+  const i = state.idx;
+  const qarea = $("#qarea");
+
+  qarea.querySelectorAll(".opt").forEach(label => {
+    const input = label.querySelector("input");
+    input.addEventListener("change", () => {
+      if (si === 0) {
+        const q = STAGE1[i];
+        if (q.type === "multi") {
+          state.answers.stage1[q.id] = [...qarea.querySelectorAll("input:checked")].map(x => x.dataset.o);
+        } else {
+          state.answers.stage1[q.id] = input.dataset.o;
+        }
+      } else if (si === 1) {
+        state.answers.stage2[i] = +input.dataset.i;
+      }
+      qarea.querySelectorAll(".opt").forEach(o => o.classList.toggle("checked", o.querySelector("input").checked));
+      updateMetadata();
+      saveState();
+    });
+  });
+
+  const textarea = qarea.querySelector("textarea");
+  if (textarea) {
+    textarea.addEventListener("input", () => {
+      if (si === 2) state.answers.stage3[curStage3()[i].id] = textarea.value;
+      else if (si === 3) state.answers.stage4 = textarea.value;
+      else state.answers.stage5[STAGE5[i].id] = textarea.value;
+      updateMetadata();
+      saveState();
+    });
+  }
+}
+
+/* ناوبری */
+$("#nextBtn").addEventListener("click", () => {
+  const count = countQuestionsInSection(state.sec);
+  if (state.idx < count - 1) {
+    state.idx++;
+  } else if (state.sec < 4) {
+    state.sec++;
+    state.idx = 0;
+  } else {
+    openFinishModal();
+    return;
+  }
+  renderQuestion();
+  saveState();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+$("#prevBtn").addEventListener("click", () => {
+  if (state.idx > 0) {
+    state.idx--;
+  } else if (state.sec > 0) {
+    state.sec--;
+    state.idx = countQuestionsInSection(state.sec) - 1;
+  }
+  renderQuestion();
+  saveState();
+});
+
+/* پایان آزمون */
+$("#finishBtn").addEventListener("click", openFinishModal);
+
+function openFinishModal() {
+  const answered = totalAnsweredCount();
+  const unanswered = TOTAL_QUESTIONS - answered;
+  if (unanswered > 0) {
+    $("#finMsg").textContent = `شما به ${toFa(unanswered)} سوال پاسخ نداده‌اید. آیا از پایان آزمون مطمئن هستید؟`;
+  } else {
+    $("#finMsg").textContent = "همه سوالات پاسخ داده شده‌اند. آزمون پایان یابد و فایل خروجی دانلود شود؟";
+  }
+  $("#modal").classList.add("open");
+}
+
+$("#cancelFin").addEventListener("click", () => $("#modal").classList.remove("open"));
+$("#okFin").addEventListener("click", () => {
+  $("#modal").classList.remove("open");
+  finishExam(false);
+});
+
+function finishExam(isAuto) {
+  if (!state) return;
+  clearInterval(timerId);
+  document.removeEventListener("visibilitychange", handleVisibilityChange);
+  window.removeEventListener("beforeunload", beforeUnloadHandler);
+
+  const now = Date.now();
+  const output = {
+    exam: EXAM_META.id,
+    version: 2,
+    language: state.lang,
+    candidate: { name: state.name },
+    startedAt: new Date(state.startedAt).toISOString(),
+    finishedAt: new Date(now).toISOString(),
+    durationSec: Math.min(EXAM_META.durationMin * 60, Math.round((now - state.startedAt) / 1000)),
+    tabSwitches: state.tabSwitches,
+    answers: state.answers
+  };
+
+  const blob = new Blob([JSON.stringify(output, null, 2)], { type: "application/json" });
+  lastDownloadURL = URL.createObjectURL(blob);
+  const d = new Date();
+  lastFilename = `coding-placement-${state.lang}-${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}-${String(d.getHours()).padStart(2, "0")}${String(d.getMinutes()).padStart(2, "0")}.json`;
+  const a = document.createElement("a");
+  a.href = lastDownloadURL;
+  a.download = lastFilename;
+  a.click();
+
+  localStorage.removeItem(LS_KEY);
+
+  // ذخیره نتایج برای صفحه بررسی
+  localStorage.setItem(LS_RESULTS_KEY, JSON.stringify(output));
+
+  // نمایش خلاصه نتایج
+  showResultsSummary(output);
+
+  $("#examScreen").hidden = true;
+  $("#doneScreen").hidden = false;
+  $("#doneName").textContent = state.name;
+  $("#doneLang").textContent = LANGS[state.lang].icon + " " + LANGS[state.lang].en;
+  $("#doneFile").textContent = lastFilename;
+  window.scrollTo(0, 0);
+
+  if (isAuto) showToast("زمان آزمون به پایان رسید.", true);
+  state = null;
+}
+
+const LS_RESULTS_KEY = "pyPlacementResults_v2";
+
+function showResultsSummary(output) {
+  const duration = output.durationSec || 0;
+  const mm = Math.floor(duration / 60);
+  const ss = duration % 60;
+  const finishDate = new Date(output.finishedAt);
+  const faDate = new Intl.DateTimeFormat("fa-IR",{dateStyle:"full",timeStyle:"short"}).format(finishDate);
+  const lang = output.language || "python";
+
+  $("#doneDuration").textContent = `${toFa(mm)} دقیقه و ${toFa(ss)} ثانیه`;
+  $("#doneDate").textContent = faDate;
+
+  // محاسبه نمرات خودکار بخش‌های ۱ و ۲
+  const A = output.answers || {};
+  let s1Answered = 0;
+  STAGE1.forEach(q => { const v = (A.stage1||{})[q.id]; if(Array.isArray(v)?v.length:v) s1Answered++; });
+  const s1Pct = Math.round(s1Answered / STAGE1.length * 100);
+
+  const stage2Questions = STAGE2[lang] || [];
+  let s2Correct = 0;
+  stage2Questions.forEach((q, i) => {
+    const ans = (A.stage2||{})[i];
+    if (ans === q.a) s2Correct++;
+  });
+  const s2Score = Math.round(s2Correct / stage2Questions.length * 20);
+
+  const totalAnswered = s1Answered + s2Correct;
+  const totalQuestions = STAGE1.length + stage2Questions.length;
+
+  let html = `<div class="sub" style="margin-bottom:6px">تکمیل بخش خودارزیابی: <b>${toFa(s1Answered)} از ${toFa(STAGE1.length)}</b> (${s1Pct}%)</div>`;
+  html += `<div class="sub" style="margin-bottom:6px">نمره بخش مفهومی (تصحیح خودکار): <b style="color:var(--mint)">${toFa(s2Correct)} از ${toFa(stage2Questions.length)}</b> — <span style="color:var(--amber)">${toFa(s2Score)} از ۲۰ نمره</span></div>`;
+  html += `<div class="sub" style="margin-bottom:6px">پاسخ‌های ثبت‌شده: <b>${toFa(totalAnswered)} از ${toFa(totalQuestions)}</b></div>`;
+  html += `<div class="hint">نمره بخش‌های کدنویسی، تکلیف ترکیبی و پرسش کوتاه توسط استاد تصحیح می‌شود.</div>`;
+
+  $("#doneScores").innerHTML = html;
+}
+
+$("#dlBtn").addEventListener("click", () => {
+  if (lastDownloadURL && lastFilename) {
+    const a = document.createElement("a");
+    a.href = lastDownloadURL;
+    a.download = lastFilename;
+    a.click();
+  }
+});
+</script>
+</body>
+</html>

@@ -101,7 +101,7 @@ export const translations: Record<Language, Translation> = {
     name: 'حسین',
     fullName: 'حسین حاجی‌آبادی',
     title: 'برنامه‌نویس فول‌استک',
-    company: 'مدیرعامل و فاندر | بانکی‌پِی',
+    company: ' فاندر | بانکی‌پِی',
     location: 'ایران',
     linuxTitle: 'خالق سیستم‌های متن‌باز | متخصص هسته و سیستم‌عامل',
 
@@ -127,7 +127,7 @@ export const translations: Record<Language, Translation> = {
 
     about: {
       heading: 'درباره من',
-      bio: 'برنامه‌نویس فول‌استک با بیش از ۵ سال تجربه در طراحی و توسعه نرم‌افزارهای مقیاس‌پذیر. مدیرعامل و بنیان‌گذار بانکی‌پِی، پلتفرم خدمات مالی و بانکی. علاقه‌مند به حل مسائل پیچیده، هوش مصنوعی و ساخت محصولات دیجیتال با کیفیت بالا.',
+      bio: 'برنامه‌نویس فول‌استک با بیش از ۵ سال تجربه در طراحی و توسعه نرم‌افزارهای مقیاس‌پذیر.  بنیان‌گذار بانکی‌پِی، پلتفرم خدمات مالی و بانکی. علاقه‌مند به حل مسائل پیچیده، هوش مصنوعی و ساخت محصولات دیجیتال با کیفیت بالا.',
       highlights: [
         'توسعه نرم‌افزارهای مالی و بانکی در مقیاس بزرگ',
         'رهبری تیم فنی و مدیریت محصول در بانکی‌پِی',
@@ -181,7 +181,7 @@ export const translations: Record<Language, Translation> = {
           tags: ['Python', 'AI/ML', 'FastAPI', 'Trading'],
         },
         {
-          slug: ' BPay',
+          slug: ' Bpey',
           title: 'سامانه بانکی‌پِی',
           description: 'زیرساخت خدمات بانکی شامل تبدیل کارت و حساب به شبا، استعلام‌های مالی، و احراز هویت بانکی.',
           tags: ['Banking', 'FinTech', 'Node.js', 'Security'],
@@ -222,7 +222,7 @@ export const translations: Record<Language, Translation> = {
        commands: {
          help: 'دستورات حرفه‌ای:\n  whoami      — معرفی کوتاه\n  about       — درباره من\n  experience  — سوابق شغلی\n  skills      — مهارت‌های فنی\n  stack       — تکنولوژی‌های مورد استفاده\n  projects    — پروژه‌های منتخب\n  bankipay    — اطلاعات بانکی‌پِی\n  contact     — راه‌های ارتباطی\n  links       — شبکه‌های اجتماعی\n  resume      — خلاصه رزومه\n  status      — وضعیت فعلی\n  clear       — پاک کردن ترمینال',
          whoami: 'حسین حاجی‌آبادی — برنامه‌نویس فول‌استک | CEO & Founder @ بانکی‌پِی',
-         about: 'بیش از ۵ سال تجربه در توسعه نرم‌افزارهای مالی و بانکی در مقیاس بزرگ.\nبنیان‌گذار و مدیرعامل بانکی‌پِی — پلتفرم پیشرو خدمات مالی و بانکی.',
+         about: 'بیش از ۵ سال تجربه در توسعه نرم‌افزارهای مالی و بانکی در مقیاس بزرگ.\nبنیان‌گذار بانکی‌پِی — پلتفرم پیشرو خدمات مالی و بانکی.',
          experience: 'CEO & Founder          | بانکی‌پِی          | ۱۴۰۰ — اکنون\nFull-Stack Engineer     | پروژه‌های مستقل | ۱۳۹۸ — ۱۴۰۰\nTechnical Lead          | استارتاپ‌های فین‌تک | ۱۳۹۷ — ۱۳۹۸',
          skills: 'React / Next.js (92%) • TypeScript (90%) • Node.js / NestJS (88%)\nPython / FastAPI (82%) • PostgreSQL / MongoDB (85%) • AI Integration (78%)',
          stack: 'Frontend:  React, Next.js, TypeScript, Tailwind, Framer Motion\nBackend:   Node.js, NestJS, Python, FastAPI\nDatabase:  PostgreSQL, MongoDB, Redis\nInfra:     Docker, AWS, Vercel, CI/CD\nAI:        LLM Integration, Algorithmic Trading',
@@ -255,7 +255,7 @@ export const translations: Record<Language, Translation> = {
     name: 'Hossein',
     fullName: 'Hossein Hajiabadi',
     title: 'Full-Stack Developer',
-    company: 'CEO & Founder @  BPay',
+    company: 'CEO & Founder @  Bpey',
     location: 'Iran',
     linuxTitle: 'Creator of Open-Source Systems | Kernel & OS Specialist',
 
@@ -271,7 +271,7 @@ export const translations: Record<Language, Translation> = {
       greeting: 'Hi, I\'m Hossein Hajiabadi',
       tagline: [
         'Full-Stack Software Engineer',
-        'CEO & Founder at  BPay',
+        'CEO & Founder at  Bpey',
         'React • Next.js • Node.js • Python • AI',
       ],
       ctaTerminal: 'Open Interactive Terminal',
@@ -281,10 +281,10 @@ export const translations: Record<Language, Translation> = {
 
     about: {
       heading: 'About Me',
-      bio: 'Full-Stack Software Engineer with 5+ years of experience building scalable financial and banking systems. CEO and Co-Founder of  BPay, a leading fintech platform. Passionate about clean code, AI integration, and creating high-quality digital products.',
+      bio: 'Full-Stack Software Engineer with 5+ years of experience building scalable financial and banking systems. CEO and Co-Founder of  Bpey, a leading fintech platform. Passionate about clean code, AI integration, and creating high-quality digital products.',
       highlights: [
         'Architected large-scale financial & banking software',
-        'Led engineering and product at  BPay',
+        'Led engineering and product at  Bpey',
         'Built AI-powered algorithmic trading systems',
         'Developed accounting and bulk payment platforms',
       ],
@@ -332,13 +332,13 @@ export const translations: Record<Language, Translation> = {
           tags: ['Python', 'AI/ML', 'FastAPI', 'Trading'],
         },
         {
-          slug: ' BPay',
+          slug: ' Bpey',
           title: 'BPey Platform',
           description: 'Core banking infrastructure: IBAN conversion, account & card inquiries, financial data verification, and KYC services.',
           tags: ['Banking', 'FinTech', 'Security', 'Node.js'],
         },
         {
-          slug: ' BPay-assistant',
+          slug: ' Bpey-assistant',
           title: 'BPey Assistant',
           description: 'Smart automation tool for generating bulk/group payment lists and processing high-volume financial transactions.',
           tags: ['React', 'Payments', 'Automation', 'FinTech'],

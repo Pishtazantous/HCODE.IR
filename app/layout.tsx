@@ -8,8 +8,8 @@ import LanguageToggle from './components/LanguageToggle';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Hossein Hajiabadi | Full-Stack Developer & CEO @  BPay',
-  description: 'Professional portfolio of Hossein Hajiabadi — Full-Stack Engineer, CEO & Founder of  BPay. Fintech, AI Trading, Banking Infrastructure.',
+  title: 'Hossein Hajiabadi | Full-Stack Developer & CEO @  Bpey',
+  description: 'Professional portfolio of Hossein Hajiabadi — Full-Stack Engineer, CEO & Founder of  Bpey. Fintech, AI Trading, Banking Infrastructure.',
   icons: { icon: '/favicon.ico' },
 };
 

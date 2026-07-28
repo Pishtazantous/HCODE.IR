@@ -163,6 +163,9 @@ export default function Home() {
                 <a href="#projects" className="px-5 py-2 border border-gray-700 hover:bg-[#161b22] rounded-md transition">
                   {t.hero.ctaProjects}
                 </a>
+                <a href="/exam/" className="px-5 py-2 border border-[#58a6ff] hover:bg-[#161b22] rounded-md transition text-[#58a6ff]">
+                  Skill Assessment
+                </a>
               </div>
             </div>
           </motion.div>

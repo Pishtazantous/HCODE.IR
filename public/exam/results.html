@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="بررسی و تصحیح آزمون تعیین سطح برنامه‌نویسی">
+  <title>بررسی نتیجه آزمون | تعیین سطح برنامه‌نویسی</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@300;400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="glyphs"><span>&gt;&gt;&gt;</span><span>{ }</span><span>def</span><span>#</span><span>if:</span></div>
+
+<div class="exam-strip">
+  <span>سامانه تعیین سطح برنامه‌نویسی</span>
+  <span>بررسی پاسخ‌برگ</span>
+  <span>تصحیح خودکار + دستی</span>
+</div>
+
+<section id="uploadSec">
+  <div class="wrap" style="max-width:780px">
+    <div class="term">~/review $ python3 check.py --load <span class="cursor"></span></div>
+    <h1 class="big">بررسی نتیجه <em>آزمون</em></h1>
+    <p class="lead" style="margin-bottom:30px">پرونده JSON خروجی آزمون‌دهنده را اینجا رها کنید. زبان آزمون (پایتون یا جاوااسکریپت) از فایل خوانده می‌شود.</p>
+    <div class="drop" id="drop" role="button" tabindex="0" aria-label="بارگذاری فایل JSON">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke="currentColor"><path d="M12 16V4m0 0l-4 4m4-4l4 4"/><path d="M4 16v3a1.5 1.5 0 001.5 1.5h13A1.5 1.5 0 0020 19v-3"/></svg>
+      <div style="font-weight:700;font-size:16px;margin-top:14px">پرونده خروجی آزمون را اینجا رها کنید</div>
+      <div class="sub" style="margin-top:6px">یا برای انتخاب فایل کلیک کنید — فقط JSON</div>
+      <div id="autoLoadMsg" style="display:none;margin-top:12px;font-size:13px;color:var(--mint)">پرونده از حافظه بارگذاری شد. برای بارگذاری فایل دیگر، دکمه زیر را بزنید.</div>
+      <button class="btn ghost sm" id="clearBtn" style="display:none;margin-top:10px">بارگذاری پرونده دیگر</button>
+    </div>
+    <input type="file" id="fileIn" accept=".json,application/json" hidden>
+    <p id="fileErr" style="color:var(--coral);margin-top:14px;font-size:14px"></p>
+  </div>
+</section>
+
+<section id="reportSec" hidden>
+  <div class="wrap">
+
+    <div class="card rv">
+      <div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center">
+        <div>
+          <div class="sub">پاسخ‌برگ:</div>
+          <h2 style="font-family:var(--disp);font-weight:400;font-size:30px" id="rName"></h2>
+          <div class="sub" id="rMeta" style="margin-top:6px;font-family:var(--mono);font-size:12.5px;line-height:2"></div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn sm" id="printBtn">چاپ گزارش</button>
+          <button class="btn ghost sm" id="againBtn">پرونده دیگر</button>
+        </div>
+      </div>
+      <div style="margin-top:16px;padding-top:14px;border-top:1px dashed var(--line-soft);display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+        <span class="sub">زبان آزمون داوطلب:</span>
+        <div class="langseg" id="langSeg">
+          <button type="button" data-lang="python" class="on">🐍 پایتون</button>
+          <button type="button" data-lang="javascript">⚡ جاوااسکریپت</button>
+        </div>
+        <span class="hint" style="margin:0">از فایل خوانده می‌شود؛ در صورت نیاز تغییر دهید.</span>
+      </div>
+    </div>
+
+    <div class="score-grid" style="margin-top:22px">
+      <div class="card rv dial-card">
+        <div class="dial-wrap">
+          <svg class="dial" width="200" height="200" viewBox="0 0 200 200" role="img" aria-label="نمودار نمره">
+            <circle class="track" cx="100" cy="100" r="84" stroke-width="13"/>
+            <circle class="fillp" id="dialFill" cx="100" cy="100" r="84" stroke-width="13"
+                    stroke="#f6b73c" stroke-dasharray="527.8" stroke-dashoffset="527.8"/>
+          </svg>
+          <div class="dial-num"><span id="dialNum">۰</span><small> /۱۰۰</small></div>
+        </div>
+        <span class="band" id="bandBadge">—</span>
+        <div class="sub" style="margin-top:12px">نمره کل: <b id="totalTxt" style="color:var(--amber)">۰</b> از ۱۰۰</div>
+      </div>
+      <div class="card rv">
+        <h2 class="sec"><span>ریز</span> نمرات بخش‌ها</h2>
+        <div class="brow"><span>۱. خودارزیابی</span><div class="tr"><i id="b1" style="background:#8fb7ff"></i></div><b id="b1t">۰/۱۰</b></div>
+        <div class="brow"><span>۲. مفهومی</span><div class="tr"><i id="b2" style="background:#f6b73c"></i></div><b id="b2t">۰/۲۰</b></div>
+        <div class="brow"><span>۳. کدنویسی</span><div class="tr"><i id="b3" style="background:#3ddc97"></i></div><b id="b3t">۰/۴۰</b></div>
+        <div class="brow"><span>۴. تکلیف ترکیبی</span><div class="tr"><i id="b4" style="background:#ff9d5c"></i></div><b id="b4t">۰/۲۰</b></div>
+        <div class="brow"><span>۵. پرسش کوتاه</span><div class="tr"><i id="b5" style="background:#57c7ff"></i></div><b id="b5t">۰/۱۰</b></div>
+        <div class="hint">نمره بخش‌های ۳ تا ۵ توسط استاد وارد می‌شود.</div>
+      </div>
+    </div>
+
+    <div class="card rv" style="margin-top:22px">
+      <h2 class="sec"><span>بخش مفهومی</span> — تصحیح خودکار</h2>
+      <p class="sub" id="s2sum"></p>
+      <div class="chips" id="s2chips" style="margin-top:16px"></div>
+      <div class="s2detail" id="s2detail"></div>
+      <div class="hint">روی هر شماره کلیک کنید تا سوال و پاسخ‌ها نمایش داده شود.</div>
+    </div>
+
+    <div class="card rv" style="margin-top:22px">
+      <h2 class="sec"><span>خودارزیابی</span> — پروفایل داوطلب</h2>
+      <p class="sub" id="s1meta"></p>
+      <div id="s1list" style="margin-top:12px"></div>
+    </div>
+
+    <div class="card rv" style="margin-top:22px">
+      <h2 class="sec"><span>کدنویسی</span> — تصحیح دستی (۴۰ نمره)</h2>
+      <p class="sub">پاسخ داوطلب را با ملاک هر سوال بررسی و نمره وارد کنید.</p>
+      <div id="s3cards"></div>
+    </div>
+
+    <div class="card rv" style="margin-top:22px">
+      <h2 class="sec"><span>تکلیف ترکیبی</span> — تصحیح دستی (۲۰ نمره)</h2>
+      <div id="s4cards"></div>
+    </div>
+
+    <div class="card rv" style="margin-top:22px">
+      <h2 class="sec"><span>پرسش کوتاه</span> — ارزیابی کیفی (۱۰ نمره)</h2>
+      <p class="sub">به هر پاسخ امتیاز ۰ تا ۲ بدهید؛ نمره خام از ۱۴ به ۱۰ تبدیل می‌شود.</p>
+      <div id="s5cards"></div>
+      <div class="hint" id="s5conv" style="margin-top:14px"></div>
+    </div>
+
+    <!-- ========== جمع‌بندی نهایی بهبودیافته ========== -->
+    <div class="card rv verdict" style="margin-top:22px">
+      <h2 class="sec"><span>جمع‌بندی</span> نهایی</h2>
+      <div class="verdict-tabs">
+        <button class="vtab active" data-view="summary">خلاصه</button>
+        <button class="vtab" data-view="detailed">تحلیل تفصیلی</button>
+      </div>
+
+      <!-- نمای خلاصه -->
+      <div class="vpanel" id="vSummary">
+        <div class="vband" id="vLabel">—</div>
+        <p class="sub" id="vDesc" style="font-size:15px;margin-bottom:16px"></p>
+        <div class="v-stats-grid">
+          <div class="vstat" id="vs1"><span>۱</span><i></i><b></b></div>
+          <div class="vstat" id="vs2"><span>۲</span><i></i><b></b></div>
+          <div class="vstat" id="vs3"><span>۳</span><i></i><b></b></div>
+          <div class="vstat" id="vs4"><span>۴</span><i></i><b></b></div>
+          <div class="vstat" id="vs5"><span>۵</span><i></i><b></b></div>
+        </div>
+        <div class="v-summary-boxes">
+          <div class="vbox strengths" id="strengthsBox">
+            <h3>✅ نقاط قوت</h3>
+            <ul id="strengthsList"></ul>
+          </div>
+          <div class="vbox weaknesses" id="weaknessesBox">
+            <h3>🔧 نیاز به تقویت</h3>
+            <ul id="weaknessesList"></ul>
+          </div>
+        </div>
+        <div class="v-recommend">
+          <h3>📌 پیشنهادهای ویژه</h3>
+          <ul id="recommendList"></ul>
+        </div>
+        <p class="hint" style="margin-top:12px">برای جزئیات بیشتر به سربرگ «تحلیل تفصیلی» مراجعه کنید.</p>
+      </div>
+
+      <!-- نمای تفصیلی -->
+      <div class="vpanel" id="vDetailed" hidden>
+        <div id="detailedContent"></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div id="toast" role="alert" aria-live="assertive"></div>
+
+<script src="exam-data.js"></script>
+<script>
+/* ===== بررسی نتایج — نسخه ۲.۲ (بارگذاری خودکار + تصحیح دستی) ===== */
+const LS_REVIEW_KEY = "pyPlacementReview_v2";
+const LS_RESULTS_KEY = "pyPlacementResults_v2";
+const $ = s => document.querySelector(s);
+const toFa = n => String(n).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]);
+const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const fmt = v => toFa(String(Math.round(v * 10) / 10).replace(".", "٫"));
+const sum = a => a.reduce((x, y) => x + y, 0);
+
+let examData = null;
+let viewLang = "python";
+let s1Score = 0;
+let s2Score = 0;
+let s2Detail = [];
+const manualScores = { s3: [0, 0, 0, 0], s4: 0, s5: [0, 0, 0, 0, 0, 0, 0] };
+const curStage2 = () => STAGE2[viewLang];
+const curStage3 = () => STAGE3[viewLang];
+const s5RawTotal = () => sum(manualScores.s5);
+const calculateTotal = () => s1Score + s2Score + sum(manualScores.s3) + manualScores.s4 + (s5RawTotal() / 14) * 10;
+
+let autoLoaded = false;
+
+const io = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('on');
+      io.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.08 });
+
+let toastTimer;
+function showToast(msg, warn = false) {
+  const t = $("#toast"); t.textContent = msg;
+  t.classList.toggle("warnb", !!warn); t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 3400);
+}
+
+function saveManualScores() { localStorage.setItem(LS_REVIEW_KEY, JSON.stringify(manualScores)); }
+function loadManualScores() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(LS_REVIEW_KEY));
+    if (saved) {
+      if (saved.s3) manualScores.s3 = saved.s3;
+      if (saved.s4) manualScores.s4 = saved.s4;
+      if (saved.s5) manualScores.s5 = saved.s5;
+    }
+  } catch(e) {}
+}
+
+function syncLanguageUI() {
+  document.querySelectorAll("#langSeg button").forEach(b => b.classList.toggle("on", b.dataset.lang === viewLang));
+}
+document.querySelectorAll("#langSeg button").forEach(b => b.addEventListener("click", () => {
+  const l = b.dataset.lang;
+  if (!examData || l === viewLang) return;
+  viewLang = l;
+  syncLanguageUI();
+  autoGrade();
+  renderReport();
+  if (examData.language && examData.language !== l) showToast("زبان نمایش تغییر کرد.", true);
+}));
+
+const dropZone = $("#drop"), fileInput = $("#fileIn");
+dropZone.addEventListener("click", () => fileInput.click());
+dropZone.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") fileInput.click(); });
+["dragover","dragenter"].forEach(e => dropZone.addEventListener(e, ev => { ev.preventDefault(); dropZone.classList.add("over"); }));
+["dragleave","drop"].forEach(e => dropZone.addEventListener(e, ev => { ev.preventDefault(); dropZone.classList.remove("over"); }));
+dropZone.addEventListener("drop", ev => { const f = ev.dataTransfer.files[0]; if(f) loadFile(f); });
+fileInput.addEventListener("change", () => { if(fileInput.files[0]) loadFile(fileInput.files[0]); });
+
+function loadFile(file) {
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const json = JSON.parse(reader.result);
+      if (!["coding-placement-v1","coding-placement-v2","python-placement-v1"].includes(json.exam) || !json.answers) throw new Error("Invalid");
+      examData = json;
+      viewLang = json.language === "javascript" ? "javascript" : "python";
+      manualScores.s3 = [0,0,0,0]; manualScores.s4 = 0; manualScores.s5 = [0,0,0,0,0,0,0];
+      loadManualScores();
+      syncLanguageUI();
+      autoGrade();
+      renderReport();
+      showToast("پرونده با موفقیت بارگذاری شد — زبان آزمون: " + LANGS[viewLang].en);
+      $("#fileErr").textContent = "";
+      autoLoaded = false;
+      $("#autoLoadMsg").style.display = "none";
+      $("#clearBtn").style.display = "none";
+    } catch(e) {
+      dropZone.classList.add("shake");
+      setTimeout(()=>dropZone.classList.remove("shake"),450);
+      $("#fileErr").textContent = "فایل معتبر نیست.";
+    }
+  };
+  reader.readAsText(file);
+}
+
+/* بارگذاری خودکار از localStorage اگر آزمون اخیری ثبت شده باشد */
+function tryAutoLoad() {
+  try {
+    const saved = localStorage.getItem(LS_RESULTS_KEY);
+    if (!saved) return false;
+    const json = JSON.parse(saved);
+    if (!json.answers || !json.candidate) return false;
+    examData = json;
+    viewLang = json.language === "javascript" ? "javascript" : "python";
+    manualScores.s3 = [0,0,0,0]; manualScores.s4 = 0; manualScores.s5 = [0,0,0,0,0,0,0];
+    loadManualScores();
+    syncLanguageUI();
+    autoGrade();
+    renderReport();
+    autoLoaded = true;
+    showToast("پرونده آزمون از حافظه بارگذاری شد — زبان: " + LANGS[viewLang].en);
+    $("#fileErr").textContent = "";
+    return true;
+  } catch(e) {
+    return false;
+  }
+}
+
+/* پاک‌سازی حافظه و بازگشت به صفحه آپلود */
+function clearAndReload() {
+  localStorage.removeItem(LS_RESULTS_KEY);
+  examData = null;
+  autoLoaded = false;
+  $("#uploadSec").hidden = false;
+  $("#reportSec").hidden = true;
+  $("#fileErr").textContent = "";
+  dropZone.classList.remove("over");
+  showToast("حافظه پاک شد. می‌توانید پرونده دیگری را بارگذاری کنید.");
+}
+
+function autoGrade() {
+  const A = examData.answers;
+  let cnt = 0;
+  STAGE1.forEach(q => { const v = (A.stage1||{})[q.id]; if(Array.isArray(v)?v.length:v) cnt++; });
+  s1Score = cnt/STAGE1.length*10;
+  s2Score = 0;
+  s2Detail = curStage2().map((q,i)=>{
+    const ans = (A.stage2||{})[i];
+    const ok = ans === q.a;
+    if(ok) s2Score++;
+    return {i, ans, ok};
+  });
+}
+
+function renderReport() {
+  $("#uploadSec").hidden = true;
+  $("#reportSec").hidden = false;
+
+  if (autoLoaded) {
+    $("#autoLoadMsg").style.display = "block";
+    $("#clearBtn").style.display = "inline-flex";
+  } else {
+    $("#autoLoadMsg").style.display = "none";
+    $("#clearBtn").style.display = "none";
+  }
+
+  $("#rName").textContent = (examData.candidate?.name) || "بدون نام";
+  const finishDate = new Date(examData.finishedAt);
+  const faDate = new Intl.DateTimeFormat("fa-IR",{dateStyle:"full",timeStyle:"short"}).format(finishDate);
+  const mm = Math.floor((examData.durationSec||0)/60), ss = (examData.durationSec||0)%60;
+  const tabs = examData.tabSwitches || 0;
+  $("#rMeta").innerHTML = `تاریخ پایان: ${esc(faDate)} · مدت: ${toFa(mm)} دقیقه و ${toFa(ss)} ثانیه · خروج از صفحه: <span style="color:${tabs>2?"var(--coral)":"var(--mint)"}">${toFa(tabs)} بار</span> · زبان: <b style="color:var(--mint)">${LANGS[viewLang].icon} ${LANGS[viewLang].en}</b>`;
+
+  $("#s1meta").textContent = `${toFa(Math.round(s1Score/10*STAGE1.length))} از ${toFa(10)} سوال تکمیل شده — نمره تکمیل: ${fmt(s1Score)} از ۱۰`;
+  $("#s1list").innerHTML = STAGE1.map(q=>{
+    const v = (examData.answers.stage1||{})[q.id];
+    const txt = Array.isArray(v)? (v.length?v.join("، "):"—") : (v||"—");
+    return `<div class="s1row"><span>${esc(q.q)}</span><b>${esc(txt)}</b></div>`;
+  }).join("");
+
+  $("#s2sum").textContent = `${toFa(s2Score)} پاسخ صحیح از ${toFa(20)} — نمره: ${toFa(s2Score)} از ۲۰ (کلید ${LANGS[viewLang].en})`;
+  $("#s2chips").innerHTML = s2Detail.map(d=>`<div class="chip ${d.ok?"ok":"bad"}" data-i="${d.i}">${toFa(d.i+1)}<small>${d.ok?"✓":"✗"}</small></div>`).join("");
+  $("#s2chips").querySelectorAll(".chip").forEach(ch=>ch.addEventListener("click",()=>showStage2Detail(+ch.dataset.i)));
+  showStage2Detail(0);
+
+  $("#s3cards").innerHTML = curStage3().map((q,i)=>{
+    const ans = (examData.answers.stage3||{})[q.id]||"";
+    return `<div class="mq">
+      <div class="qtext">${toFa(i+1)}. ${esc(q.q)}</div>
+      ${q.code?`<pre class="code" data-tag="${LANGS[viewLang].tag}">${esc(q.code)}</pre>`:""}
+      ${ans?`<div class="ans">${esc(ans)}</div>`:`<div class="empty-ans">پاسخی ثبت نشده است.</div>`}
+      <div class="scoreline"><label>نمره:</label><input type="number" min="0" max="${q.points}" step="0.5" value="${manualScores.s3[i]}" data-k="s3" data-i="${i}"><span class="mx">/ ${q.points}</span><span class="hint" style="margin:0">ملاک: ${esc(q.expect)}</span></div>
+    </div>`;
+  }).join("");
+
+  $("#s4cards").innerHTML = `<div class="mq">
+    <div class="qtext" style="white-space:pre-line">${esc(STAGE4.q)}</div>
+    ${examData.answers.stage4?`<div class="ans">${esc(examData.answers.stage4)}</div>`:`<div class="empty-ans">پاسخی ثبت نشده است.</div>`}
+    <div class="scoreline"><label>نمره:</label><input type="number" min="0" max="${STAGE4.points}" step="0.5" value="${manualScores.s4}" data-k="s4" data-i="0"><span class="mx">/ ${STAGE4.points}</span><span class="hint" style="margin:0">ملاک: ${esc(STAGE4.expect)}</span></div>
+  </div>`;
+
+  $("#s5cards").innerHTML = STAGE5.map((q,i)=>{
+    const ans = (examData.answers.stage5||{})[q.id]||"";
+    return `<div class="mq">
+      <div class="qtext">${toFa(i+1)}. ${esc(q.q)}</div>
+      ${ans?`<div class="ans fa">${esc(ans)}</div>`:`<div class="empty-ans">پاسخی ثبت نشده است.</div>`}
+      <div class="scoreline"><label>امتیاز:</label><input type="number" min="0" max="2" step="1" value="${manualScores.s5[i]}" data-k="s5" data-i="${i}"><span class="mx">/ 2</span></div>
+    </div>`;
+  }).join("");
+
+  document.querySelectorAll(".scoreline input").forEach(inp=>inp.addEventListener("input",()=>{
+    let v=parseFloat(inp.value)||0; v=Math.max(0,Math.min(+inp.max,v));
+    const k=inp.dataset.k, i=+inp.dataset.i;
+    if(k==="s3") manualScores.s3[i]=v;
+    else if(k==="s4") manualScores.s4=v;
+    else manualScores.s5[i]=v;
+    saveManualScores(); refreshUI();
+  }));
+
+  document.querySelectorAll("#reportSec .rv").forEach(el=>{ el.classList.remove("on"); io.observe(el); });
+  requestAnimationFrame(()=>requestAnimationFrame(refreshUI));
+  window.scrollTo(0,0);
+
+  // مدیریت تب‌های جمع‌بندی
+  document.querySelectorAll(".vtab").forEach(tab => {
+    tab.addEventListener("click", () => {
+      document.querySelectorAll(".vtab").forEach(t => t.classList.remove("active"));
+      tab.classList.add("active");
+      const view = tab.dataset.view;
+      document.getElementById("vSummary").hidden = (view !== "summary");
+      document.getElementById("vDetailed").hidden = (view !== "detailed");
+    });
+  });
+}
+
+function showStage2Detail(i) {
+  document.querySelectorAll("#s2chips .chip").forEach(c=>c.classList.toggle("sel",+c.dataset.i===i));
+  const d=s2Detail[i], q=curStage2()[i];
+  const opts = q.options.map((o,oi)=>{
+    let cls="oo";
+    if(oi===q.a) cls+=" correct";
+    else if(oi===d.ans) cls+=" wrongpick";
+    const tag = oi===q.a?"  ✓ پاسخ صحیح":(oi===d.ans?"  ✗ انتخاب داوطلب":"");
+    return `<div class="${cls} ${q.mono?"mono":""}">${LETTERS[oi]}) ${esc(o)}${tag}</div>`;
+  }).join("");
+  const code = q.code?`<pre class="code" data-tag="${LANGS[viewLang].tag}">${esc(q.code)}</pre>`:"";
+  const noAns = d.ans==null?`<div class="oo wrongpick">بدون پاسخ</div>`:"";
+  $("#s2detail").innerHTML = `<div class="qtext" style="margin-bottom:10px">${toFa(i+1)}. ${esc(q.q)}</div>${code}${opts}${noAns}`;
+  $("#s2detail").classList.add("open");
+}
+
+function refreshUI() {
+  const total = Math.round(calculateTotal()*10)/10;
+  const C=527.8, b=bandOf(total);
+  $("#dialFill").style.strokeDashoffset = C*(1-Math.min(100,total)/100);
+  $("#dialFill").style.stroke = b.color;
+  animateNum($("#dialNum"), Math.round(total));
+  const badge = $("#bandBadge");
+  badge.textContent = b.label;
+  badge.style.color = b.color; badge.style.borderColor=b.color; badge.style.background=b.bg;
+  $("#totalTxt").textContent = toFa(Math.round(total));
+  setBar("b1",s1Score,10); setBar("b2",s2Score,20); setBar("b3",sum(manualScores.s3),40);
+  setBar("b4",manualScores.s4,20); setBar("b5",s5RawTotal()/14*10,10);
+  $("#s5conv").textContent = `نمره خام: ${toFa(s5RawTotal())} از ۱۴ → نمره: ${fmt(s5RawTotal()/14*10)} از ۱۰`;
+
+  const stages = [
+    {label:"خودارزیابی", score:s1Score, max:10, id:"vs1"},
+    {label:"مفهومی", score:s2Score, max:20, id:"vs2"},
+    {label:"کدنویسی", score:sum(manualScores.s3), max:40, id:"vs3"},
+    {label:"تکلیف ترکیبی", score:manualScores.s4, max:20, id:"vs4"},
+    {label:"پرسش کوتاه", score:s5RawTotal()/14*10, max:10, id:"vs5"}
+  ];
+  stages.forEach(st => {
+    const el = document.getElementById(st.id);
+    if (el) {
+      el.querySelector("i").style.width = Math.min(100, st.score/st.max*100)+"%";
+      el.querySelector("b").textContent = fmt(st.score)+"/"+toFa(st.max);
+    }
+  });
+
+  const strengths = [], weaknesses = [];
+  stages.forEach(st => {
+    if (st.score/st.max >= 0.7) strengths.push(`${st.label} (${fmt(st.score)} از ${toFa(st.max)})`);
+    else if (st.score/st.max < 0.5) weaknesses.push(`${st.label} (${fmt(st.score)} از ${toFa(st.max)})`);
+  });
+  document.getElementById("strengthsList").innerHTML = strengths.length ? strengths.map(s=>`<li>${s}</li>`).join("") : "<li>هنوز موردی ثبت نشده</li>";
+  document.getElementById("weaknessesList").innerHTML = weaknesses.length ? weaknesses.map(w=>`<li>${w}</li>`).join("") : "<li>عملکرد قابل قبول در همه بخش‌ها</li>";
+
+  const recList = document.getElementById("recommendList");
+  const recs = [];
+  if (s2Score < 10) recs.push("مرور مفاهیم پایه: شرط، حلقه و خروجی کد با تمرین روزانه.");
+  if (sum(manualScores.s3) < 20) recs.push("حل حداقل ۳ تمرین کدنویسی ساده در هفته.");
+  if (manualScores.s4 < 10) recs.push("قبل از کد، الگوریتم را با کلمات ساده بنویسید.");
+  if (s5RawTotal() < 7) recs.push("بیان شفاهی مسائل را تمرین کنید و در گروه‌های بحث شرکت کنید.");
+  if ((examData.tabSwitches||0) > 2) recs.push("مدیریت تمرکز: در آزمون‌های بعدی از فضای ساکت استفاده کنید.");
+  if (viewLang === "python") recs.push("از PythonTutor برای درک اجرای کد استفاده کنید.");
+  else recs.push("از console.log و Chrome DevTools برای دیباگ بهره ببرید.");
+  if (!recs.length) recs.push("مسیر فعلی عالی است؛ پروژه شخصی تعریف کنید.");
+  recList.innerHTML = recs.map(r=>`<li>${r}</li>`).join("");
+
+  const vLabel = document.getElementById("vLabel");
+  vLabel.textContent = b.label;
+  vLabel.style.color = b.color;
+  document.getElementById("vDesc").textContent = b.desc;
+
+  const det = document.getElementById("detailedContent");
+  const rows = stages.map(st => {
+    const pct = Math.round(st.score/st.max*100);
+    const clr = pct>=70?"var(--mint)":pct>=50?"var(--amber)":"var(--coral)";
+    let advice = "";
+    if(st.label==="خودارزیابی") advice = "تکمیل تمام سوالات خودارزیابی به شناخت بهتر کمک می‌کند.";
+    else if(st.label==="مفهومی") advice = s2Score<10?"نیاز به تمرین تشخیص خروجی کد و مفاهیم اولیه.":"تسلط خوب بر مفاهیم؛ می‌توانید به مباحث پیشرفته‌تر بروید.";
+    else if(st.label==="کدنویسی") advice = sum(manualScores.s3)<20?"تمرین حل مسئله با پیاده‌سازی کد واقعی.":"توانایی کدنویسی مناسب؛ پروژه‌های کوچک انجام دهید.";
+    else if(st.label==="تکلیف ترکیبی") advice = manualScores.s4<10?"مرور ساختار الگوریتم و شرط‌های چندگانه.":"تحلیل مسئله قوی است.";
+    else advice = s5RawTotal()<7?"پاسخ‌های تشریحی را با جزئیات بیشتری بنویسید.":"بیان مفاهیم شفاف است.";
+    return `<div class="det-row"><div><b>${st.label}</b> <span style="color:${clr}">${fmt(st.score)} از ${toFa(st.max)}</span></div>
+      <div class="det-bar"><i style="width:${pct}%;background:${clr}"></i></div>
+      <p class="hint" style="margin:0">${advice}</p></div>`;
+  }).join("");
+  det.innerHTML = rows + `<p class="sub" style="margin-top:14px">زبان: ${LANGS[viewLang].en} | خروج از صفحه: ${toFa(examData.tabSwitches||0)} بار</p>`;
+}
+
+function setBar(id,val,max) {
+  document.getElementById(id).style.width = Math.min(100,val/max*100)+"%";
+  document.getElementById(id+"t").textContent = fmt(val)+"/"+toFa(max);
+}
+
+function animateNum(el,to) {
+  const from = parseFloat(el.dataset.v||"0"); el.dataset.v=to;
+  const start = performance.now();
+  function step(now) {
+    const p = Math.min(1,(now-start)/900);
+    el.textContent = toFa(Math.round(from+(to-from)*p));
+    if(p<1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+$("#printBtn").addEventListener("click", ()=>window.print());
+$("#againBtn").addEventListener("click", ()=>location.reload());
+
+/* بارگذاری خودکار هنگام ورود به صفحه */
+tryAutoLoad();
+
+/* دکمه پاک‌سازی */
+$("#clearBtn").addEventListener("click", clearAndReload);
+</script>
+</body>
+</html>
