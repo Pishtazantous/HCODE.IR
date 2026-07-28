@@ -39,6 +39,7 @@ export interface Translation {
       experience: string;
       projects: string;
     };
+    linuxBio: string;
   };
 
   // Skills
@@ -46,6 +47,7 @@ export interface Translation {
     heading: string;
     command: string;
     items: Array<{ name: string; level: number }>;
+    linuxSkills: Array<{ name: string; level: number }>;
   };
 
   // Projects
@@ -54,6 +56,13 @@ export interface Translation {
     subtitle: string;
     command: string;
     items: Array<{
+      slug: string;
+      title: string;
+      description: string;
+      tags: string[];
+      role?: string;
+    }>;
+    linuxProjects: Array<{
       slug: string;
       title: string;
       description: string;
@@ -130,7 +139,6 @@ export const translations: Record<Language, Translation> = {
         projects: '۱۵+ محصول موفق',
       },
       linuxBio: 'متخصص در توسعه سیستم‌های متن‌باز و هسته سیستم‌عامل. عاشق کد آزاد، معماری نرم‌افزار و ساخت ابزارهای قدرتمند برای توسعه‌دهندگان.',
-    },
     },
 
     skills: {
@@ -249,6 +257,7 @@ export const translations: Record<Language, Translation> = {
     title: 'Full-Stack Developer',
     company: 'CEO & Founder @  BPay',
     location: 'Iran',
+    linuxTitle: 'Creator of Open-Source Systems | Kernel & OS Specialist',
 
     nav: {
       about: 'About',
@@ -267,6 +276,7 @@ export const translations: Record<Language, Translation> = {
       ],
       ctaTerminal: 'Open Interactive Terminal',
       ctaProjects: 'View Projects',
+      linuxMotto: 'Free Code, Real Power',
     },
 
     about: {
@@ -282,6 +292,7 @@ export const translations: Record<Language, Translation> = {
         experience: '5+ Years Experience',
         projects: '15+ Products Shipped',
       },
+      linuxBio: 'Specialist in open-source systems and OS kernel development. Lover of free code, software architecture, and building powerful tools for developers.',
     },
 
     skills: {
@@ -295,6 +306,11 @@ export const translations: Record<Language, Translation> = {
         { name: 'PostgreSQL / MongoDB', level: 85 },
         { name: 'Tailwind / Design Systems', level: 90 },
         { name: 'AI & ML Integration', level: 78 },
+      ],
+      linuxSkills: [
+        { name: 'Linux Kernel Development', level: 95 },
+        { name: 'C / C++', level: 94 },
+        { name: 'Operating Systems', level: 93 },
       ],
     },
 
@@ -326,6 +342,14 @@ export const translations: Record<Language, Translation> = {
           title: 'BPey Assistant',
           description: 'Smart automation tool for generating bulk/group payment lists and processing high-volume financial transactions.',
           tags: ['React', 'Payments', 'Automation', 'FinTech'],
+        },
+      ],
+      linuxProjects: [
+        {
+          slug: 'linux-kernel',
+          title: 'Linux Kernel Contributions',
+          description: 'Contributions to the Linux kernel subsystem for process scheduling and memory management optimization.',
+          tags: ['C', 'Linux', 'Kernel', 'Open Source'],
         },
       ],
     },
