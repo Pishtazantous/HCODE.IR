@@ -2,9 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Map Geist (from geist package) to the font variables expected by the rest of the app.
-   This allows zero-change migration away from next/font/google while keeping all
-   existing font-poppins / font-inter / font-mono utility classes working. */
 :root {
   --font-poppins: var(--font-geist-sans);
   --font-inter: var(--font-geist-sans);
@@ -12,102 +9,81 @@
 }
 
 @layer base {
-  html {
-    @apply scroll-smooth;
-  }
+  html { scroll-behavior: smooth; }
   body {
-    @apply bg-white text-gray-900 dark:bg-gray-900 dark:text-gray-100 transition-colors duration-300;
+    @apply bg-gradient-to-br from-gray-50 to-gray-100 text-gray-900 dark:from-[#0a0e1a] dark:to-[#0d1117] dark:text-gray-100 transition-colors duration-300;
   }
-  h1, h2, h3, h4, h5, h6 {
-    @apply font-poppins;
-  }
+  h1, h2, h3, h4, h5, h6 { @apply font-poppins; }
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { @apply bg-transparent; }
+  ::-webkit-scrollbar-thumb { @apply bg-gray-300 dark:bg-gray-700 rounded-full; }
+  ::-webkit-scrollbar-thumb:hover { @apply bg-gray-400 dark:bg-gray-600; }
 }
 
 @layer components {
-  .section-container {
-    @apply max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24;
-  }
-  .skill-bar {
-    @apply h-2.5 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden;
-  }
-  .skill-progress {
-    @apply h-full bg-blue-600 dark:bg-blue-500 rounded-full;
-  }
+  .section-container { @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-28; }
+  .skill-bar { @apply h-3 bg-gray-200 dark:bg-gray-800 rounded-full overflow-hidden shadow-inner; }
+  .skill-progress { @apply h-full bg-gradient-to-r from-blue-600 to-cyan-500 dark:from-blue-500 dark:to-cyan-400 rounded-full shadow-lg; }
+  .glass-card { @apply backdrop-blur-xl bg-white/70 dark:bg-[#161b22]/80 border border-gray-200/50 dark:border-gray-800/50 rounded-2xl shadow-xl; }
+  .gradient-text { @apply bg-gradient-to-r from-blue-600 via-cyan-500 to-teal-400 dark:from-blue-400 dark:via-cyan-400 dark:to-teal-300 bg-clip-text text-transparent; }
+  .btn-primary { @apply px-6 py-3 bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 text-white font-semibold rounded-xl shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-200; }
+  .btn-secondary { @apply px-6 py-3 border border-gray-300 dark:border-gray-700 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-xl font-medium transition-all duration-200; }
 }
-
-/* ============================================
-   TERMINAL / DEVELOPER AESTHETIC
-   Professional programmer portfolio styling
-   ============================================ */
 
 .terminal-window {
-  @apply bg-[#0d1117] border border-gray-800 rounded-xl overflow-hidden shadow-2xl;
+  @apply bg-[#0d1117]/95 backdrop-blur-xl border border-gray-800/80 rounded-2xl overflow-hidden shadow-2xl;
   font-family: var(--font-geist-mono), ui-monospace, monospace;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.05);
 }
-
 .terminal-header {
-  @apply flex items-center gap-2 bg-[#161b22] px-4 py-2.5 border-b border-gray-800;
+  @apply flex items-center gap-2 bg-[#161b22] px-4 py-3 border-b border-gray-800;
+  background: linear-gradient(180deg, #1a1f2e 0%, #161b22 100%);
 }
-
-.terminal-dot {
-  @apply w-3 h-3 rounded-full;
-}
-
+.terminal-dot { @apply w-3.5 h-3.5 rounded-full shadow-md; }
+.terminal-dot:nth-child(1) { background: #ff5f57; box-shadow: 0 0 10px rgba(255, 95, 87, 0.5); }
+.terminal-dot:nth-child(2) { background: #febc2e; box-shadow: 0 0 10px rgba(254, 188, 46, 0.5); }
+.terminal-dot:nth-child(3) { background: #28c840; box-shadow: 0 0 10px rgba(40, 200, 64, 0.5); }
 .terminal-body {
-  @apply bg-[#0d1117] text-[#c9d1d9] p-4 font-mono text-sm leading-relaxed overflow-x-auto;
-  /* Subtle scanline / CRT feel */
-  background-image: 
-    linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px);
-  background-size: 100% 3px;
+  @apply bg-[#0d1117] text-[#c9d1d9] p-5 font-mono text-sm leading-relaxed overflow-x-auto;
+  background-image: linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+  background-size: 100% 3px, 100% 3px;
 }
-
-.terminal-prompt {
-  @apply text-[#58a6ff] font-semibold;
-}
-
-.terminal-output {
-  @apply text-[#c9d1d9] whitespace-pre-wrap;
-}
-
-.terminal-success {
-  @apply text-[#3fb950];
-}
-
-.terminal-command {
-  @apply text-[#d29922];
-}
-
-.terminal-cursor {
-  @apply inline-block w-2 h-4 bg-[#c9d1d9] animate-pulse ml-0.5;
-}
-
-/* Skills shown as terminal progress */
-.terminal-skill {
-  @apply flex items-center gap-3 py-1;
-}
-
-.terminal-skill-name {
-  @apply w-48 text-[#8b949e] truncate;
-}
-
-.terminal-skill-bar {
-  @apply flex-1 h-1.5 bg-[#21262d] rounded overflow-hidden;
-}
-
+.terminal-prompt { @apply text-[#58a6ff] font-semibold select-none; }
+.terminal-output { @apply text-[#c9d1d9] whitespace-pre-wrap; }
+.terminal-success { @apply text-[#3fb950]; }
+.terminal-command { @apply text-[#d29922]; }
+.terminal-cursor { @apply inline-block w-2.5 h-5 bg-[#58a6ff] animate-pulse ml-0.5 rounded-sm; }
+.terminal-skill { @apply flex items-center gap-4 py-2.5; }
+.terminal-skill-name { @apply w-52 text-[#8b949e] truncate font-medium; }
+.terminal-skill-bar { @apply flex-1 h-2 bg-[#21262d] rounded-full overflow-hidden shadow-inner; position: relative; }
 .terminal-skill-fill {
-  @apply h-full bg-[#3fb950] transition-all duration-700;
+  @apply h-full bg-gradient-to-r from-[#3fb950] to-[#2ea043] rounded-full shadow-lg;
+  position: relative;
 }
-
-/* Project list in terminal style */
+.terminal-skill-fill::after {
+  content: ''; position: absolute; top: 0; right: 0; bottom: 0; width: 30px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2));
+  animation: shimmer 2s infinite;
+}
+@keyframes shimmer { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
 .terminal-project {
-  @apply border-l-2 border-[#58a6ff] pl-3 mb-3;
+  @apply border-l-[3px] border-[#58a6ff] pl-4 mb-4;
+  background: linear-gradient(90deg, rgba(88, 166, 255, 0.05), transparent);
+  padding-left: 16px; border-radius: 0 8px 8px 0;
 }
-
-.terminal-project-header {
-  @apply text-[#58a6ff] font-semibold;
+.terminal-project-header { @apply text-[#58a6ff] font-semibold text-base; }
+.dark input, .dark textarea { font-family: var(--font-geist-mono), monospace; }
+.section-header { @apply text-center mb-12; }
+.section-badge { @apply inline-flex items-center gap-2 text-xs tracking-[4px] text-blue-500 dark:text-cyan-400 font-mono uppercase mb-3 px-4 py-1.5 rounded-full bg-blue-500/10 dark:bg-cyan-400/10 border border-blue-500/20 dark:border-cyan-400/20; }
+.section-title { @apply text-3xl md:text-4xl font-bold gradient-text; }
+.section-subtitle { @apply text-gray-600 dark:text-gray-400 mt-3 text-base md:text-lg max-w-2xl mx-auto; }
+.nav-link { @apply relative text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-cyan-400 transition-colors px-3 py-2; }
+.nav-link::after {
+  content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 0; height: 2px; @apply bg-gradient-to-r from-blue-600 to-cyan-500; transition: width 0.3s ease;
 }
-
-/* Make sure form inputs also feel code-like in dark */
-.dark input, .dark textarea {
-  font-family: var(--font-geist-mono), monospace;
+.nav-link:hover::after { width: 80%; }
+.exam-fab {
+  @apply fixed bottom-8 right-8 z-40 px-5 py-3 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-white font-semibold rounded-full shadow-2xl transform hover:-translate-y-1 transition-all duration-200 flex items-center gap-2;
+  box-shadow: 0 10px 40px rgba(245, 158, 11, 0.4);
 }

@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { Suspense } from 'react';
@@ -10,7 +11,7 @@ const LazyTerminal = React.lazy(() => import('./components/Terminal'));
 
 // Nice terminal-style loading fallback
 const TerminalLoading = () => (
-  <div className="terminal-window max-w-3xl mx-auto">
+  <div className="glass-card max-w-3xl mx-auto">
     <div className="terminal-header">
       <div className="terminal-dot bg-[#ff5f57]" />
       <div className="terminal-dot bg-[#febc2e]" />
@@ -33,10 +34,10 @@ const TerminalSkill = ({ name, level, delay = 0 }: { name: string; level: number
         initial={{ width: 0 }}
         whileInView={{ width: `${level}%` }}
         viewport={{ once: true }}
-        transition={{ 
-          duration: 1.1, 
+        transition={{
+          duration: 1.1,
           ease: [0.22, 1, 0.36, 1],
-          delay: delay * 0.08 
+          delay: delay * 0.08
         }}
       />
     </div>
@@ -64,9 +65,9 @@ const TerminalProject = ({
       y: -4,
       transition: { duration: 0.2, ease: [0.23, 1, 0.32, 1] }
     }}
-    className="terminal-window group"
-    style={{ 
-      boxShadow: "0 0 0 1px rgba(88, 166, 255, 0.08)" 
+    className="glass-card group"
+    style={{
+      boxShadow: "0 0 0 1px rgba(88, 166, 255, 0.08)"
     }}
   >
     <div className="terminal-header text-xs transition-colors group-hover:bg-[#1c212b]">
@@ -80,9 +81,9 @@ const TerminalProject = ({
         <p className="text-[#8b949e] text-[13px] leading-snug mb-3">{description}</p>
         <div className="flex flex-wrap gap-1.5">
           {tags.map((tag, i) => (
-            <span 
-              key={i} 
-              className="px-2 py-px bg-[#21262d] text-[#a5d6ff] text-[10px] rounded font-mono 
+            <span
+              key={i}
+              className="px-2 py-px bg-[#21262d] text-[#a5d6ff] text-[10px] rounded font-mono
                          group-hover:bg-[#1c212b] group-hover:text-[#58a6ff] transition-all duration-200"
             >
               {tag}
@@ -99,19 +100,19 @@ export default function Home() {
 
   // Premium, terminal-themed animation variants
   const sectionVariant = {
-    hidden: { 
-      opacity: 0, 
-      y: 60, 
+    hidden: {
+      opacity: 0,
+      y: 60,
       filter: "blur(6px)",
-      scale: 0.985 
+      scale: 0.985
     },
-    visible: { 
-      opacity: 1, 
-      y: 0, 
+    visible: {
+      opacity: 1,
+      y: 0,
       filter: "blur(0px)",
       scale: 1,
-      transition: { 
-        duration: 0.75, 
+      transition: {
+        duration: 0.75,
         ease: [0.21, 0.92, 0.3, 1] as [number, number, number, number]
       }
     }
@@ -130,13 +131,18 @@ export default function Home() {
   return (
     <main className="relative bg-white dark:bg-[#0d1117] text-gray-900 dark:text-[#c9d1d9]" dir={isRTL ? 'rtl' : 'ltr'}>
       {/* HERO — Professional Terminal Intro (bilingual) */}
-      <section className="min-h-[95vh] flex items-center justify-center px-4 pt-16">
-        <div className="w-full max-w-4xl">
+      <section className="min-h-screen flex items-center justify-center px-4 pt-16 relative overflow-hidden">
+        {/* Background decorative elements */}
+        <div className="absolute inset-0 bg-gradient-to-br from-blue-500/5 via-transparent to-cyan-500/5 dark:from-blue-500/10 dark:via-transparent dark:to-cyan-500/10" />
+        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-blue-500/10 dark:bg-blue-500/5 rounded-full blur-3xl" />
+        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-cyan-500/10 dark:bg-cyan-500/5 rounded-full blur-3xl" />
+
+        <div className="w-full max-w-5xl relative z-10">
           <motion.div
             initial={{ opacity: 0, scale: 0.96, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             transition={{ duration: 0.9, ease: [0.21, 0.92, 0.3, 1] }}
-            className="terminal-window mb-8"
+            className="glass-card mb-8"
           >
             <div className="terminal-header">
               <div className="terminal-dot bg-[#ff5f57]" />
@@ -157,14 +163,14 @@ export default function Home() {
               </div>
 
               <div className="mt-8 flex flex-wrap gap-3 text-sm">
-                <a href="#terminal" className="px-5 py-2 bg-[#238636] hover:bg-[#2ea043] text-white rounded-md font-medium transition">
+                <a href="#terminal" className="btn-primary">
                   {t.hero.ctaTerminal} →
                 </a>
-                <a href="#projects" className="px-5 py-2 border border-gray-700 hover:bg-[#161b22] rounded-md transition">
+                <a href="#projects" className="btn-secondary">
                   {t.hero.ctaProjects}
                 </a>
-                <a href="/exam/" className="px-5 py-2 border border-[#58a6ff] hover:bg-[#161b22] rounded-md transition text-[#58a6ff]">
-                  Skill Assessment
+                <a href="/exam/" className="exam-fab !static !transform-none">
+                  🎯 Skill Assessment
                 </a>
               </div>
             </div>
@@ -207,19 +213,25 @@ export default function Home() {
           transition={{ duration: 0.6, ease: 'easeOut' }}
           className="max-w-3xl mx-auto"
         >
-          <div className="flex items-center gap-2 mb-3 px-1">
+          <div className="section-header">
+            <div className="section-badge">ABOUT</div>
+            <h2 className="section-title">{language === 'fa' ? 'درباره من' : 'About Me'}</h2>
+            <p className="section-subtitle">{language === 'fa' ? 'مسیر حرفه‌ای و تجربیات من' : 'Professional journey and experience'}</p>
+          </div>
+
+          <div className="flex items-center gap-2 mb-6 px-1">
             <span className="text-[#58a6ff] font-mono">$</span>
             <span className="text-[#8b949e] font-mono">cat ~/README.md</span>
           </div>
 
-          <div className="terminal-window">
+          <div className="glass-card">
             <div className="terminal-body text-[15px] leading-relaxed">
               <p className="mb-4">{t.about.bio}</p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-1 text-sm font-mono text-[#8b949e]">
-                <div>{t.about.stats.experience}</div>
-                <div>{t.about.stats.projects}</div>
-                <div>React • Next.js • Node.js • Python</div>
-                <div>FinTech • AI • Banking Systems</div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-2 text-sm font-mono text-[#8b949e] mt-6 pt-4 border-t border-gray-800">
+                <div className="flex items-center gap-2"><span className="text-[#3fb950]">▹</span>{t.about.stats.experience}</div>
+                <div className="flex items-center gap-2"><span className="text-[#3fb950]">▹</span>{t.about.stats.projects}</div>
+                <div className="flex items-center gap-2"><span className="text-[#58a6ff]">◈</span>React • Next.js • Node.js • Python</div>
+                <div className="flex items-center gap-2"><span className="text-[#58a6ff]">◈</span>FinTech • AI • Banking Systems</div>
               </div>
             </div>
           </div>
@@ -235,19 +247,25 @@ export default function Home() {
           transition={{ duration: 0.6, ease: 'easeOut' }}
           className="max-w-3xl mx-auto"
         >
-          <div className="mb-3 px-1 flex items-center gap-2 text-sm">
+          <div className="section-header">
+            <div className="section-badge">SKILLS</div>
+            <h2 className="section-title">{language === 'fa' ? 'مهارت‌های فنی' : 'Technical Skills'}</h2>
+            <p className="section-subtitle">{language === 'fa' ? 'تکنولوژی‌ها و ابزارهایی که با آن‌ها کار می‌کنم' : 'Technologies and tools I work with'}</p>
+          </div>
+
+          <div className="mb-6 px-1 flex items-center gap-2 text-sm">
             <span className="text-[#58a6ff] font-mono">$</span>
             <span className="text-[#8b949e] font-mono">{t.skills.command}</span>
           </div>
 
-          <div className="terminal-window">
+          <div className="glass-card">
             <div className="terminal-body">
               {t.skills.items.map((skill, index) => (
-                <TerminalSkill 
-                  key={index} 
-                  name={skill.name} 
-                  level={skill.level} 
-                  delay={index} 
+                <TerminalSkill
+                  key={index}
+                  name={skill.name}
+                  level={skill.level}
+                  delay={index}
                 />
               ))}
             </div>
@@ -256,7 +274,7 @@ export default function Home() {
       </section>
 
       {/* PROJECTS — Real 4 projects, fully bilingual (lazy reveal) */}
-      <section id="projects" className="section-container pt-4 bg-[#161b22]">
+      <section id="projects" className="section-container pt-4">
         <motion.div
           variants={sectionVariant}
           initial="hidden"
@@ -264,7 +282,13 @@ export default function Home() {
           viewport={{ once: true, amount: 0.1 }}
           className="max-w-6xl mx-auto"
         >
-          <div className="flex items-baseline justify-between mb-6 px-1">
+          <div className="section-header mb-8">
+            <div className="section-badge">PROJECTS</div>
+            <h2 className="section-title">{language === 'fa' ? 'پروژه‌های منتخب' : 'Featured Projects'}</h2>
+            <p className="section-subtitle">{t.projects.subtitle}</p>
+          </div>
+
+          <div className="flex items-center justify-between mb-6 px-1">
             <div>
               <span className="text-[#58a6ff] font-mono text-sm">$ </span>
               <span className="text-white font-semibold">{t.projects.command}</span>
@@ -274,7 +298,7 @@ export default function Home() {
             </a>
           </div>
 
-          <motion.div 
+          <motion.div
             className="grid md:grid-cols-2 lg:grid-cols-3 gap-4"
             variants={staggerContainer}
             initial="hidden"
@@ -304,12 +328,18 @@ export default function Home() {
           viewport={{ once: true, amount: 0.2 }}
           className="max-w-2xl mx-auto"
         >
+          <div className="section-header mb-8">
+            <div className="section-badge">CONTACT</div>
+            <h2 className="section-title">{language === 'fa' ? 'تماس با من' : 'Get In Touch'}</h2>
+            <p className="section-subtitle">{t.contact.subtitle}</p>
+          </div>
+
           <div className="mb-4 px-1">
             <span className="font-mono text-sm text-[#58a6ff]">$ </span>
             <span className="text-[#8b949e]">ssh contact@hossein</span>
           </div>
 
-          <div className="terminal-window">
+          <div className="glass-card">
             <div className="terminal-body">
               <div className="mb-6 text-sm">{t.contact.info}</div>
 
@@ -324,20 +354,20 @@ export default function Home() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
                     <label className="block text-[#8b949e] mb-1 text-xs">{t.contact.form.name}</label>
-                    <input name="name" required className="w-full bg-[#0d1117] border border-gray-800 rounded px-3 py-2 focus:border-[#58a6ff] outline-none" />
+                    <input name="name" required className="w-full bg-[#0d1117] border border-gray-800 rounded px-3 py-2 focus:border-[#58a6ff] outline-none transition-colors" />
                   </div>
                   <div>
                     <label className="block text-[#8b949e] mb-1 text-xs">{t.contact.form.email}</label>
-                    <input type="email" name="email" required className="w-full bg-[#0d1117] border border-gray-800 rounded px-3 py-2 focus:border-[#58a6ff] outline-none" />
+                    <input type="email" name="email" required className="w-full bg-[#0d1117] border border-gray-800 rounded px-3 py-2 focus:border-[#58a6ff] outline-none transition-colors" />
                   </div>
                 </div>
 
                 <div>
                   <label className="block text-[#8b949e] mb-1 text-xs">{t.contact.form.message}</label>
-                  <textarea name="message" rows={4} required className="w-full bg-[#0d1117] border border-gray-800 rounded px-3 py-2 focus:border-[#58a6ff] outline-none resize-y" />
+                  <textarea name="message" rows={4} required className="w-full bg-[#0d1117] border border-gray-800 rounded px-3 py-2 focus:border-[#58a6ff] outline-none resize-y transition-colors" />
                 </div>
 
-                <button type="submit" className="w-full py-3 bg-[#238636] hover:bg-[#2ea043] text-sm font-medium rounded transition">
+                <button type="submit" className="btn-primary w-full justify-center">
                   {t.contact.form.send} →
                 </button>
               </form>
