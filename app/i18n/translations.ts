@@ -391,4 +391,4 @@ export const translations: Record<Language, Translation> = {
   },
 };
 
-export const defaultLanguage: Language = 'fa';
+export const defaultLanguage: Language = 'en';
